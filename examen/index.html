@@ -702,6 +702,71 @@ transition-delay:0s!important;
   box-shadow: none;
 }
 
+@media screen {
+  html:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #1e1c22;
+    --paper: #29262e;
+    --subtle: #332f39;
+    --hover: #37323e;
+    --line: #514a57;
+    --ink: #f0eaf0;
+    --muted: #c3b7c4;
+    --heading: #f0c9db;
+    --accent: #ebadc9;
+    --accent-soft: #473547;
+    --pauta-bg: #302b36;
+    --table-line: var(--line);
+    --table-stripe: var(--subtle);
+    --table-caption: var(--subtle);
+    --table-first: var(--paper);
+    --table-header-ink: var(--ink);
+  }
+
+  :root[data-theme="dark"],
+  :root[data-theme="dark"] body,
+  :root[data-theme="dark"] #simulacro-app,
+  :root[data-theme="dark"] #simulacro-app .layout {
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  :root[data-theme="dark"] #simulacro-app {
+    min-height: 100vh;
+  }
+
+  /* Keep the canvas and its cards in the same theme during the switch. */
+  :root[data-theme="dark"].theme-changing :is(body, #simulacro-app, .layout) {
+    transition-property: none !important;
+  }
+
+  :root[data-theme="dark"] #simulacro-app .view-actions .reset:not([aria-pressed="true"]),
+  :root[data-theme="dark"] #simulacro-app #theme-toggle {
+    background-color: var(--subtle);
+    border-color: var(--line);
+  }
+
+  :root[data-theme="dark"] #simulacro-app .view-actions .reset:not([aria-pressed="true"]):hover:enabled,
+  :root[data-theme="dark"] #simulacro-app #theme-toggle:hover {
+    background-color: var(--hover);
+    border-color: var(--muted);
+  }
+
+  :root[data-theme="dark"] #simulacro-app .option input {
+    background: var(--paper);
+    border-color: var(--muted);
+  }
+
+  :root[data-theme="dark"] #simulacro-app .option input:checked {
+    background: radial-gradient(circle, var(--accent) 0 3.5px, var(--paper) 4px);
+    border-color: var(--accent);
+  }
+
+  :root[data-theme="dark"] .slide-view-scroll {
+    background-color: var(--bg);
+  }
+}
+
 @media (max-width: 600px) {
   #simulacro-app { --page-width: calc(100% - 32px); }
   #simulacro-app .hero-inner { min-height: 112px; padding-block: 14px; }
